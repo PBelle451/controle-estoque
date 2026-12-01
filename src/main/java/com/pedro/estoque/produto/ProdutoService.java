@@ -39,17 +39,4 @@ public class ProdutoService {
         return repository.findAbaixoDoMinimo();
     }
 
-    @Transactional
-    public Produto registrarEntrada(Long id, int quantidade){
-        Produto produto = buscar(id);
-        produto.registrarEntrada(quantidade);
-        return produto;
-    }
-
-    @Transactional
-    public Produto registrarSaida(Long id, int quantidade){
-        Produto produto = buscar(id);
-        produto.registrarSaida(quantidade);
-        return produto;
-    }
 }
