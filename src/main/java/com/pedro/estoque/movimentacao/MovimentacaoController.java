@@ -24,7 +24,7 @@ public class MovimentacaoController {
         return MovimentacaoResponse.from(service.registrarEntrada(produtoId, request.quantidade()));
     }
 
-    @PostMapping("/saida")
+    @PostMapping("/saidas")
     @ResponseStatus(HttpStatus.CREATED)
     public MovimentacaoResponse saida(@PathVariable Long produtoId,
                                       @Valid @RequestBody MovimentacaoRequest request){
