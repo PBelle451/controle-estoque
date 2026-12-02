@@ -1,5 +1,6 @@
 package com.pedro.estoque.produto;
 
+import com.pedro.estoque.shared.EstoqueInsuficienteException;
 import jakarta.persistence.*;
 
 @Entity
@@ -42,7 +43,7 @@ public class Produto {
     public void registrarSaida(int qtd){
         if (qtd <= 0) throw new IllegalArgumentException("Quantidade deve ser positiva");
         if (qtd > this.quantidade) {
-            throw new IllegalArgumentException("Estoque indisponível" + this.quantidade);
+            throw new EstoqueInsuficienteException("Estoque insuficiente: " + this.quantidade);
         }
         this.quantidade -= qtd;
     }

@@ -2,6 +2,7 @@ package com.pedro.estoque.produto;
 
 import java.util.List;
 
+import com.pedro.estoque.shared.ConflitoException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -18,7 +19,7 @@ public class ProdutoService {
     @Transactional
     public Produto cadastrar(String sku, String nome, int estoqueMinimo){
         if (repository.existsBySku(sku)) {
-            throw new IllegalArgumentException("SKU já cadastrado: " + sku);
+            throw new ConflitoException("SKU já cadastrado: " + sku);
         }
         return repository.save(new Produto(sku, nome, estoqueMinimo));
     }
